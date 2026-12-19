@@ -21,7 +21,7 @@ vi.mock('@/store/use-app-store-keys', () => ({
   useAppStoreKey: () => ({ cloud: { email: 'alice@example.com' } })
 }))
 
-vi.mock('@/store/app-store-actions', () => ({
+vi.mock('@/store/actions', () => ({
   appStoreActions: {
     signOutCurrentOrcaProfile: (...args: unknown[]) => signOutCurrentOrcaProfile(...args)
   }
