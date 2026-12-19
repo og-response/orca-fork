@@ -351,7 +351,7 @@ function BrowserPasswordsProfile({
         browserProfileId={browserProfileId}
         start={form}
         onDone={(saved) => {
-          setForm(null)
+          setForm((current) => (current === form ? null : current))
           if (saved) {
             void refresh()
           }
