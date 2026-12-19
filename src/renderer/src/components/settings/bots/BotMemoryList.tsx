@@ -100,9 +100,12 @@ export function BotMemoryList({
       toast.error(botErrorMessage(error))
       return false
     } finally {
-      savingRef.current = false
-      setSaving(false)
-      await file.refresh()
+      try {
+        await file.refresh()
+      } finally {
+        savingRef.current = false
+        setSaving(false)
+      }
     }
   }
 
@@ -329,6 +332,7 @@ export function BotMemoryList({
                     size="icon-xs"
                     aria-label={forgetLabel}
                     title={forgetLabel}
+                    disabled={saving}
                     onClick={() => void run(() => edits.forget(fact.text))}
                   >
                     <Trash2 className="size-3" />
