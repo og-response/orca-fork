@@ -6,7 +6,9 @@ describe('getRepoName', () => {
     { path: '/repos/orca.git', expected: 'orca' },
     { path: '/repos/orca.GIT', expected: 'orca' },
     { path: '/repos/orca.Git', expected: 'orca' },
-    { path: '/repos/orca.gitx', expected: 'orca.gitx' }
+    { path: '/repos/orca.gitx', expected: 'orca.gitx' },
+    { path: '/repos/.git', expected: '.git' },
+    { path: '/repos/.GIT', expected: '.GIT' }
   ])('returns $expected for $path', ({ path, expected }) => {
     expect(getRepoName(path)).toBe(expected)
   })

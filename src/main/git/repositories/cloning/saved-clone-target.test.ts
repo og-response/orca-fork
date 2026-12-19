@@ -169,4 +169,15 @@ describe('reuseSavedCloneTarget', () => {
     mkdirSync(nested)
     await expect(decide(saved(nested))).rejects.toThrow('already an Orca project')
   })
+
+  it('matches a legacy saved canonical key that retained an uppercase .GIT suffix', async () => {
+    const project = saved(join(tmpdir(), 'orca-saved-clone-target-legacy-upper-git'), {
+      gitRemoteIdentity: {
+        canonicalKey: 'github.com/stablyai/orca.GIT',
+        remoteName: 'origin',
+        remoteUrl: 'https://github.com/stablyai/orca.GIT'
+      }
+    })
+    await expect(decide(project)).resolves.toBeNull()
+  })
 })

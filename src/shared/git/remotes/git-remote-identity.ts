@@ -46,7 +46,7 @@ type GitRemoteEntry = {
   url: string
 }
 
-function stripGitSuffix(path: string): string {
+export function stripGitSuffix(path: string): string {
   return path.replace(/\.git$/i, '')
 }
 
